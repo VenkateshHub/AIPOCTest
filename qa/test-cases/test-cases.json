@@ -1,0 +1,161 @@
+{
+  "testrail_project_id": 2,
+  "testrail_section_id": 55,
+  "testrail_section_name": "Insurance Policy Manager",
+  "cases": [
+    {
+      "id": "C63",
+      "title": "Create a policy with valid input",
+      "type": "Positive",
+      "priority": "High",
+      "jira_story": "SCRUM-13",
+      "ac_scenario": "Create a policy with valid input",
+      "preconditions": "The service is running.",
+      "steps": ["POST /policies with body {\"policyholderName\":\"Jane Doe\",\"policyType\":\"auto\",\"coverageAmount\":25000}"],
+      "expected_result": "201 response; body contains id, policyholderName, policyType, coverageAmount, status \"pending\", and createdAt"
+    },
+    {
+      "id": "C64",
+      "title": "Reject a policy with an empty policyholderName",
+      "type": "Negative",
+      "priority": "High",
+      "jira_story": "SCRUM-13",
+      "ac_scenario": "Reject a policy with an empty policyholderName",
+      "preconditions": "The service is running.",
+      "steps": ["POST /policies with body {\"policyholderName\":\"\",\"policyType\":\"auto\",\"coverageAmount\":25000}"],
+      "expected_result": "400 response with a validation error identifying policyholderName"
+    },
+    {
+      "id": "C65",
+      "title": "Reject a policy with an invalid policyType",
+      "type": "Negative",
+      "priority": "High",
+      "jira_story": "SCRUM-13",
+      "ac_scenario": "Reject a policy with an invalid policyType",
+      "preconditions": "The service is running.",
+      "steps": ["POST /policies with body {\"policyholderName\":\"Jane Doe\",\"policyType\":\"boat\",\"coverageAmount\":25000}"],
+      "expected_result": "400 response with a validation error identifying policyType"
+    },
+    {
+      "id": "C66",
+      "title": "Reject a policy with coverageAmount below the minimum",
+      "type": "Negative",
+      "priority": "High",
+      "jira_story": "SCRUM-13",
+      "ac_scenario": "Reject a policy with coverageAmount below the minimum",
+      "preconditions": "The service is running.",
+      "steps": ["POST /policies with body {\"policyholderName\":\"Jane Doe\",\"policyType\":\"auto\",\"coverageAmount\":500}"],
+      "expected_result": "400 response with a validation error identifying coverageAmount"
+    },
+    {
+      "id": "C67",
+      "title": "Reject a policy with coverageAmount above the maximum",
+      "type": "Negative",
+      "priority": "High",
+      "jira_story": "SCRUM-13",
+      "ac_scenario": "Reject a policy with coverageAmount above the maximum",
+      "preconditions": "The service is running.",
+      "steps": ["POST /policies with body {\"policyholderName\":\"Jane Doe\",\"policyType\":\"auto\",\"coverageAmount\":6000000}"],
+      "expected_result": "400 response with a validation error identifying coverageAmount"
+    },
+    {
+      "id": "C68",
+      "title": "Accept a policy at the minimum coverageAmount boundary (1000)",
+      "type": "Boundary",
+      "priority": "Medium",
+      "jira_story": "SCRUM-13",
+      "ac_scenario": "Accept a policy at the minimum coverageAmount boundary",
+      "preconditions": "The service is running.",
+      "steps": ["POST /policies with body {\"policyholderName\":\"Jane Doe\",\"policyType\":\"auto\",\"coverageAmount\":1000}"],
+      "expected_result": "201 response with the created policy"
+    },
+    {
+      "id": "C69",
+      "title": "Accept a policy at the maximum coverageAmount boundary (5000000)",
+      "type": "Boundary",
+      "priority": "Medium",
+      "jira_story": "SCRUM-13",
+      "ac_scenario": "Accept a policy at the maximum coverageAmount boundary",
+      "preconditions": "The service is running.",
+      "steps": ["POST /policies with body {\"policyholderName\":\"Jane Doe\",\"policyType\":\"auto\",\"coverageAmount\":5000000}"],
+      "expected_result": "201 response with the created policy"
+    },
+    {
+      "id": "C70",
+      "title": "List returns policies newest first",
+      "type": "Positive",
+      "priority": "Medium",
+      "jira_story": "SCRUM-14",
+      "ac_scenario": "List returns policies newest first",
+      "preconditions": "Two policies were created in order A then B.",
+      "steps": ["GET /policies"],
+      "expected_result": "200 response; policy B appears before policy A in the returned array"
+    },
+    {
+      "id": "C71",
+      "title": "List returns an empty array when no policies exist",
+      "type": "Boundary",
+      "priority": "Low",
+      "jira_story": "SCRUM-14",
+      "ac_scenario": "List returns an empty array when no policies exist",
+      "preconditions": "No policies have been created (fresh app instance).",
+      "steps": ["GET /policies"],
+      "expected_result": "200 response with an empty array []"
+    },
+    {
+      "id": "C72",
+      "title": "Approve a pending policy",
+      "type": "Positive",
+      "priority": "High",
+      "jira_story": "SCRUM-15",
+      "ac_scenario": "Approve a pending policy",
+      "preconditions": "A policy exists with status \"pending\".",
+      "steps": ["POST /policies/{id}/approve"],
+      "expected_result": "200 response; status is \"approved\""
+    },
+    {
+      "id": "C73",
+      "title": "Reject a pending policy",
+      "type": "Positive",
+      "priority": "High",
+      "jira_story": "SCRUM-15",
+      "ac_scenario": "Reject a pending policy",
+      "preconditions": "A policy exists with status \"pending\".",
+      "steps": ["POST /policies/{id}/reject"],
+      "expected_result": "200 response; status is \"rejected\""
+    },
+    {
+      "id": "C74",
+      "title": "Approve or reject an unknown policy id",
+      "type": "Negative",
+      "priority": "Medium",
+      "jira_story": "SCRUM-15",
+      "ac_scenario": "Approve or reject an unknown policy id",
+      "preconditions": "No policy with id 99999 exists.",
+      "steps": ["POST /policies/99999/approve"],
+      "expected_result": "404 response with an error"
+    },
+    {
+      "id": "C75",
+      "title": "Approve a policy that is already approved or rejected",
+      "type": "Negative",
+      "priority": "High",
+      "jira_story": "SCRUM-15",
+      "ac_scenario": "Approve a policy that is already approved or rejected",
+      "preconditions": "A policy exists with status \"approved\".",
+      "steps": ["POST /policies/{id}/approve"],
+      "expected_result": "409 response with an error indicating the policy is already decided"
+    },
+    {
+      "id": "C76",
+      "title": "Health check responds",
+      "type": "Positive",
+      "priority": "Low",
+      "jira_story": "SCRUM-16",
+      "ac_scenario": "Health check responds",
+      "preconditions": "The service is running.",
+      "steps": ["GET /health"],
+      "expected_result": "200 response with body {\"status\":\"ok\"}"
+    }
+  ]
+}

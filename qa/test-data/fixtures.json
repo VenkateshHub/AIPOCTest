@@ -1,0 +1,42 @@
+{
+  "valid_policy": {
+    "policyholderName": "Jane Doe",
+    "policyType": "auto",
+    "coverageAmount": 25000
+  },
+  "second_valid_policy": {
+    "policyholderName": "John Smith",
+    "policyType": "home",
+    "coverageAmount": 150000
+  },
+  "empty_policyholder_policy": {
+    "policyholderName": "",
+    "policyType": "auto",
+    "coverageAmount": 25000
+  },
+  "invalid_policytype_policy": {
+    "policyholderName": "Jane Doe",
+    "policyType": "boat",
+    "coverageAmount": 25000
+  },
+  "below_min_coverage_policy": {
+    "policyholderName": "Jane Doe",
+    "policyType": "auto",
+    "coverageAmount": 500
+  },
+  "above_max_coverage_policy": {
+    "policyholderName": "Jane Doe",
+    "policyType": "auto",
+    "coverageAmount": 6000000
+  },
+  "min_boundary_coverage_policy": {
+    "policyholderName": "Jane Doe",
+    "policyType": "life",
+    "coverageAmount": 1000
+  },
+  "max_boundary_coverage_policy": {
+    "policyholderName": "Jane Doe",
+    "policyType": "life",
+    "coverageAmount": 5000000
+  }
+}
