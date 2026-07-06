@@ -1,0 +1,38 @@
+[
+  {
+    "scenario": "Create a policy with valid input (UI)",
+    "testCaseId": "C63-UI",
+    "description": "submit application button",
+    "oldLocator": "#submit-policy-btn",
+    "newLocator": "role=button[name=\"Submit Application\"]",
+    "strategyUsed": "role+name",
+    "healedAt": "2026-07-06T11:56:02.575Z"
+  },
+  {
+    "scenario": "Reject empty policyholderName (UI)",
+    "testCaseId": "C64-UI",
+    "description": "submit application button",
+    "oldLocator": "#submit-policy-btn",
+    "newLocator": "role=button[name=\"Submit Application\"]",
+    "strategyUsed": "role+name",
+    "healedAt": "2026-07-06T11:56:02.725Z"
+  },
+  {
+    "scenario": "Approve a pending policy (UI)",
+    "testCaseId": "C72-UI",
+    "description": "submit application button",
+    "oldLocator": "#submit-policy-btn",
+    "newLocator": "role=button[name=\"Submit Application\"]",
+    "strategyUsed": "role+name",
+    "healedAt": "2026-07-06T11:56:02.807Z"
+  },
+  {
+    "scenario": "Reject a pending policy (UI)",
+    "testCaseId": "C73-UI",
+    "description": "submit application button",
+    "oldLocator": "#submit-policy-btn",
+    "newLocator": "role=button[name=\"Submit Application\"]",
+    "strategyUsed": "role+name",
+    "healedAt": "2026-07-06T11:56:03.268Z"
+  }
+]

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Insurance Policy Manager</title>
+</head>
+<body>
+  <h1>Insurance Policy Manager</h1>
+
+  <form id="policy-form">
+    <input id="policyholderName" name="policyholderName" placeholder="Policyholder name" autocomplete="off" />
+    <select id="policyType" name="policyType">
+      <option value="auto">Auto</option>
+      <option value="home">Home</option>
+      <option value="life">Life</option>
+      <option value="health">Health</option>
+    </select>
+    <input id="coverageAmount" name="coverageAmount" type="number" placeholder="Coverage amount" />
+    <button type="submit" id="create-policy-btn">Submit Application</button>
+  </form>
+
+  <p id="error-message"></p>
+
+  <h2>Policies</h2>
+  <div id="policies-list"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

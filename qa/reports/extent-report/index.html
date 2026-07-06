@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Test Run Dashboard — Insurance Policy Manager</title>
+<style>
+  body { font-family: -apple-system, sans-serif; margin: 2rem; color: #1a1a1a; background: #fafafa; }
+  h1 { margin-bottom: 0.25rem; }
+  .summary { display: flex; gap: 1rem; margin: 1.5rem 0; }
+  .summary-card { flex: 1; padding: 1rem; border-radius: 8px; text-align: center; }
+  .summary-card.total { background: #e8eef7; }
+  .summary-card.pass { background: #e3f6e8; }
+  .summary-card.fail { background: #fbe8e8; }
+  .summary-card .count { font-size: 2rem; font-weight: 700; }
+  .bar { height: 24px; border-radius: 12px; overflow: hidden; display: flex; margin: 1rem 0 2rem; background: #eee; }
+  .bar-pass { background: #34a853; }
+  .bar-fail { background: #ea4335; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 2rem; background: white; }
+  th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid #eee; font-size: 0.9rem; vertical-align: top; }
+  th { background: #f2f2f2; }
+  .badge { font-weight: 700; font-size: 0.75rem; border-radius: 4px; padding: 2px 6px; }
+  .badge-pass { background: #34a853; color: white; }
+  .badge-fail { background: #ea4335; color: white; }
+  .error { color: #b3261e; }
+  .screenshot { max-width: 200px; border: 1px solid #ccc; border-radius: 4px; }
+  code { background: #f2f2f2; padding: 1px 4px; border-radius: 3px; }
+  .filter-buttons button { margin-right: 0.5rem; padding: 4px 12px; border-radius: 6px; border: 1px solid #ccc; background: white; cursor: pointer; }
+  .filter-buttons button.active { background: #1a73e8; color: white; border-color: #1a73e8; }
+</style>
+</head>
+<body>
+  <h1>Insurance Policy Manager — Test Run Dashboard</h1>
+  <p>Generated 2026-07-06T11:57:31.280Z</p>
+
+  <div class="summary">
+    <div class="summary-card total"><div class="count">18</div>Total</div>
+    <div class="summary-card pass"><div class="count">18</div>Passed</div>
+    <div class="summary-card fail"><div class="count">0</div>Failed</div>
+  </div>
+  <div class="bar">
+    <div class="bar-pass" style="width:100%"></div>
+    <div class="bar-fail" style="width:0%"></div>
+  </div>
+
+  <div class="filter-buttons">
+    <button class="active" onclick="filterRows('all', this)">All (18)</button>
+    <button onclick="filterRows('pass', this)">Passed (18)</button>
+    <button onclick="filterRows('fail', this)">Failed (0)</button>
+  </div>
+
+  <table id="results-table">
+    <thead><tr><th>Status</th><th>Test</th><th>Duration</th><th>Error</th><th>Screenshot</th></tr></thead>
+    <tbody>
+
+      <tr class="row-pass">
+        <td class="badge badge-pass">PASS</td>
+        <td>C63-UI: create a policy via the UI with valid input</td>
+        <td>1358.2 ms</td>
+        <td>-</td>
+        <td>-</td>
+      </tr>
+
+      <tr class="row-pass">
+        <td class="badge badge-pass">PASS</td>
+        <td>C64-UI: reject a policy with an empty policyholderName</td>
+        <td>76.6 ms</td>
+        <td>-</td>
+        <td>-</td>
+      </tr>
+
+      <tr class="row-pass">
+        <td class="badge badge-pass">PASS</td>
+        <td>C72-UI: approve a pending policy via the UI</td>
+        <td>450.8 ms</td>
+        <td>-</td>
+        <td>-</td>
+      </tr>
+
+      <tr class="row-pass">
+        <td class="badge badge-pass">PASS</td>
+        <td>C73-UI: reject a pending policy via the UI</td>
+        <td>407.7 ms</td>
+        <td>-</td>
+        <td>-</td>
+      </tr>
+
+      <tr class="row-pass">
+        <td class="badge badge-pass">PASS</td>
+        <td>C76: health endpoint returns 200</td>
+        <td>34.2 ms</td>
+        <td>-</td>
+        <td>-</td>
+      </tr>
+
+      <tr class="row-pass">
+        <td class="badge badge-pass">PASS</td>
+        <td>C71: list returns an empty array when no policies exist</td>
+        <td>4.4 ms</td>
+        <td>-</td>
+        <td>-</td>
+      </tr>
+
+      <tr class="row-pass">
+        <td class="badge badge-pass">PASS</td>
+        <td>C63: create policy with valid input returns 201, id, status pending</td>
+        <td>7.3 ms</td>
+        <td>-</td>
+        <td>-</td>
+      </tr>
+
+      <tr class="row-pass">
+        <td class="badge badge-pass">PASS</td>
+        <td>C64: create policy with empty policyholderName returns 400</td>
+        <td>2.1 ms</td>
+        <td>-</td>
+        <td>-</td>
+      </tr>
+
+      <tr class="row-pass">
+        <td class="badge badge-pass">PASS</td>
+        <td>C65: create policy with invalid policyType returns 400</td>
+        <td>2.8 ms</td>
+        <td>-</td>
+        <td>-</td>
+      </tr>
+
+      <tr class="row-pass">
+        <td class="badge badge-pass">PASS</td>
+        <td>C66: create policy with coverageAmount below minimum returns 400</td>
+        <td>2.3 ms</td>
+        <td>-</td>
+        <td>-</td>
+      </tr>
+
+      <tr class="row-pass">
+        <td class="badge badge-pass">PASS</td>
+        <td>C67: create policy with coverageAmount above maximum returns 400</td>
+        <td>2.6 ms</td>
+        <td>-</td>
+        <td>-</td>
+      </tr>
+
+      <tr class="row-pass">
+        <td class="badge badge-pass">PASS</td>
+        <td>C68: create policy at minimum coverageAmount boundary (1000) returns 201</td>
+        <td>2.9 ms</td>
+        <td>-</td>
+        <td>-</td>
+      </tr>
+
+      <tr class="row-pass">
+        <td class="badge badge-pass">PASS</td>
+        <td>C69: create policy at maximum coverageAmount boundary (5000000) returns 201</td>
+        <td>2.6 ms</td>
+        <td>-</td>
+        <td>-</td>
+      </tr>
+
+      <tr class="row-pass">
+        <td class="badge badge-pass">PASS</td>
+        <td>C70: list returns policies newest first</td>
+        <td>5.4 ms</td>
+        <td>-</td>
+        <td>-</td>
+      </tr>
+
+      <tr class="row-pass">
+        <td class="badge badge-pass">PASS</td>
+        <td>C72: approve a pending policy returns 200 with status approved</td>
+        <td>3.4 ms</td>
+        <td>-</td>
+        <td>-</td>
+      </tr>
+
+      <tr class="row-pass">
+        <td class="badge badge-pass">PASS</td>
+        <td>C73: reject a pending policy returns 200 with status rejected</td>
+        <td>4.7 ms</td>
+        <td>-</td>
+        <td>-</td>
+      </tr>
+
+      <tr class="row-pass">
+        <td class="badge badge-pass">PASS</td>
+        <td>C74: approve unknown policy id returns 404</td>
+        <td>2.9 ms</td>
+        <td>-</td>
+        <td>-</td>
+      </tr>
+
+      <tr class="row-pass">
+        <td class="badge badge-pass">PASS</td>
+        <td>C75: approve an already-decided policy returns 409</td>
+        <td>3.8 ms</td>
+        <td>-</td>
+        <td>-</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Self-healing locator events</h2>
+  <table>
+    <thead><tr><th>Case</th><th>Element</th><th>Old locator</th><th>New locator</th><th>Strategy</th></tr></thead>
+    <tbody>
+
+      <tr>
+        <td>C63-UI</td>
+        <td>submit application button</td>
+        <td><code>#submit-policy-btn</code></td>
+        <td><code>role=button[name=&quot;Submit Application&quot;]</code></td>
+        <td>role+name</td>
+      </tr>
+
+      <tr>
+        <td>C64-UI</td>
+        <td>submit application button</td>
+        <td><code>#submit-policy-btn</code></td>
+        <td><code>role=button[name=&quot;Submit Application&quot;]</code></td>
+        <td>role+name</td>
+      </tr>
+
+      <tr>
+        <td>C72-UI</td>
+        <td>submit application button</td>
+        <td><code>#submit-policy-btn</code></td>
+        <td><code>role=button[name=&quot;Submit Application&quot;]</code></td>
+        <td>role+name</td>
+      </tr>
+
+      <tr>
+        <td>C73-UI</td>
+        <td>submit application button</td>
+        <td><code>#submit-policy-btn</code></td>
+        <td><code>role=button[name=&quot;Submit Application&quot;]</code></td>
+        <td>role+name</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
+    function filterRows(kind, btn) {
+      document.querySelectorAll('.filter-buttons button').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('#results-table tbody tr').forEach((row) => {
+        row.style.display = kind === 'all' || row.classList.contains('row-' + kind) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

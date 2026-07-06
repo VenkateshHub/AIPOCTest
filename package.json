@@ -1,0 +1,19 @@
+{
+  "name": "aipoctest",
+  "version": "1.0.0",
+  "description": "A small insurance policy API, built and QA-tested end to end by an agentic pipeline: requirements doc → app → Jira stories → TestRail test cases → automation scripts → test data → test run.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "node --test qa/e2e/policies.e2e.test.js qa/e2e/policies-ui.e2e.test.js",
+    "report": "node qa/e2e/generate-report.js qa/reports/run-output.txt qa/reports/healing-log.json qa/reports/extent-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "playwright": "^1.61.1"
+  }
+}

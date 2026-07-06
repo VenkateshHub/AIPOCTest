@@ -1,5 +1,13 @@
 // Insurance Policy Manager POC — implements FR-1..FR-4 (see docs/requirements.md)
 const http = require('http');
+const fs = require('fs');
+const path = require('path');
+
+const STATIC_FILES = {
+  '/': { file: 'index.html', type: 'text/html' },
+  '/index.html': { file: 'index.html', type: 'text/html' },
+  '/app.js': { file: 'app.js', type: 'application/javascript' },
+};
 
 const POLICY_TYPES = ['auto', 'home', 'life', 'health'];
 const MIN_COVERAGE = 1000;
@@ -44,6 +52,14 @@ function transitionPolicy(res, id, targetStatus) {
 
 const server = http.createServer((req, res) => {
   const { method, url } = req;
+
+  // minimal web UI (static files) — not part of FR-1..FR-4, added for browser-based automation
+  if (method === 'GET' && STATIC_FILES[url]) {
+    const { file, type } = STATIC_FILES[url];
+    const contents = fs.readFileSync(path.join(__dirname, 'public', file));
+    res.writeHead(200, { 'Content-Type': type });
+    return res.end(contents);
+  }
 
   // FR-4: health check
   if (method === 'GET' && url === '/health') return json(res, 200, { status: 'ok' });

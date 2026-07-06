@@ -1,80 +1,100 @@
 TAP version 13
-# Subtest: C76: health endpoint returns 200
-ok 1 - C76: health endpoint returns 200
+# Subtest: C63-UI: create a policy via the UI with valid input
+ok 1 - C63-UI: create a policy via the UI with valid input
   ---
-  duration_ms: 276.083167
+  duration_ms: 1358.231166
+  ...
+# Subtest: C64-UI: reject a policy with an empty policyholderName
+ok 2 - C64-UI: reject a policy with an empty policyholderName
+  ---
+  duration_ms: 76.578458
+  ...
+# Subtest: C72-UI: approve a pending policy via the UI
+ok 3 - C72-UI: approve a pending policy via the UI
+  ---
+  duration_ms: 450.798542
+  ...
+# Subtest: C73-UI: reject a pending policy via the UI
+ok 4 - C73-UI: reject a pending policy via the UI
+  ---
+  duration_ms: 407.675209
+  ...
+# Subtest: C76: health endpoint returns 200
+ok 5 - C76: health endpoint returns 200
+  ---
+  duration_ms: 34.204583
   ...
 # Subtest: C71: list returns an empty array when no policies exist
-ok 2 - C71: list returns an empty array when no policies exist
+ok 6 - C71: list returns an empty array when no policies exist
   ---
-  duration_ms: 4.192666
+  duration_ms: 4.397833
   ...
 # Subtest: C63: create policy with valid input returns 201, id, status pending
-ok 3 - C63: create policy with valid input returns 201, id, status pending
+ok 7 - C63: create policy with valid input returns 201, id, status pending
   ---
-  duration_ms: 6.764709
+  duration_ms: 7.260167
   ...
 # Subtest: C64: create policy with empty policyholderName returns 400
-ok 4 - C64: create policy with empty policyholderName returns 400
+ok 8 - C64: create policy with empty policyholderName returns 400
   ---
-  duration_ms: 2.748166
+  duration_ms: 2.069584
   ...
 # Subtest: C65: create policy with invalid policyType returns 400
-ok 5 - C65: create policy with invalid policyType returns 400
+ok 9 - C65: create policy with invalid policyType returns 400
   ---
-  duration_ms: 2.848833
+  duration_ms: 2.763625
   ...
 # Subtest: C66: create policy with coverageAmount below minimum returns 400
-ok 6 - C66: create policy with coverageAmount below minimum returns 400
+ok 10 - C66: create policy with coverageAmount below minimum returns 400
   ---
-  duration_ms: 2.640458
+  duration_ms: 2.25375
   ...
 # Subtest: C67: create policy with coverageAmount above maximum returns 400
-ok 7 - C67: create policy with coverageAmount above maximum returns 400
+ok 11 - C67: create policy with coverageAmount above maximum returns 400
   ---
-  duration_ms: 1.900125
+  duration_ms: 2.588625
   ...
 # Subtest: C68: create policy at minimum coverageAmount boundary (1000) returns 201
-ok 8 - C68: create policy at minimum coverageAmount boundary (1000) returns 201
+ok 12 - C68: create policy at minimum coverageAmount boundary (1000) returns 201
   ---
-  duration_ms: 2.008875
+  duration_ms: 2.912084
   ...
 # Subtest: C69: create policy at maximum coverageAmount boundary (5000000) returns 201
-ok 9 - C69: create policy at maximum coverageAmount boundary (5000000) returns 201
+ok 13 - C69: create policy at maximum coverageAmount boundary (5000000) returns 201
   ---
-  duration_ms: 2.691916
+  duration_ms: 2.631958
   ...
 # Subtest: C70: list returns policies newest first
-ok 10 - C70: list returns policies newest first
+ok 14 - C70: list returns policies newest first
   ---
-  duration_ms: 4.56575
+  duration_ms: 5.438167
   ...
 # Subtest: C72: approve a pending policy returns 200 with status approved
-ok 11 - C72: approve a pending policy returns 200 with status approved
+ok 15 - C72: approve a pending policy returns 200 with status approved
   ---
-  duration_ms: 2.535458
+  duration_ms: 3.430417
   ...
 # Subtest: C73: reject a pending policy returns 200 with status rejected
-ok 12 - C73: reject a pending policy returns 200 with status rejected
+ok 16 - C73: reject a pending policy returns 200 with status rejected
   ---
-  duration_ms: 2.445208
+  duration_ms: 4.673667
   ...
 # Subtest: C74: approve unknown policy id returns 404
-ok 13 - C74: approve unknown policy id returns 404
+ok 17 - C74: approve unknown policy id returns 404
   ---
-  duration_ms: 1.831167
+  duration_ms: 2.892459
   ...
 # Subtest: C75: approve an already-decided policy returns 409
-ok 14 - C75: approve an already-decided policy returns 409
+ok 18 - C75: approve an already-decided policy returns 409
   ---
-  duration_ms: 3.824375
+  duration_ms: 3.803417
   ...
-1..14
-# tests 14
+1..18
+# tests 18
 # suites 0
-# pass 14
+# pass 18
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 409.956542
+# duration_ms 2711.221458
